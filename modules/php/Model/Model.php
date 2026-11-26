@@ -59,7 +59,7 @@ namespace Bga\Games\babylonia\Model {
 use Bga\GameFramework\UserException;
 use Bga\Games\babylonia\Model\ModelImpl\PlayAllowedResult;
 use Bga\Games\babylonia\Stats;
-    use Bga\Games\babylonia\Utils\Log;
+use Bga\Games\babylonia\Utils\Log;
 
 class Model
 {
@@ -118,14 +118,21 @@ class Model
      * Compute and return the current game progression.
      *    aspercent complete (0 .. 100 inclusive)
      *
-     * This is based on total number of pieces played. Probably
-     * can improve based on taking the max of that and cities scored.
+     * This is based on total number of pieces played, possibly overridden
+     * on number of remaining unscored cities.
+     * @param array<int,int> $playerOrder
      */
-    public function getProgressionPercent(): int {
+    public function getProgressionPercent(int $activePlayerId, array $playerOrder): int {
         $max = 0;
-        foreach ($this->allPlayerInfo() as $pi) {
+        $playerInfos = $this->allPlayerInfo();
+        $pid = $activePlayerId;
+        for ($i = 0; $i < count($playerInfos); ++$i) {
+            $pid = $playerOrder[$pid];
+            $pi = $playerInfos[$pid];
             $remaining = $pi->pool->size() + $pi->hand->size();
             $pct_pool_remaining = 100 - intval(100.0 * $remaining / 30.0);
+            // "nudge" downward for each player taking a turn before this player
+            $pct_pool_remaining -= $i * 1.0;
             if ($pct_pool_remaining > $max) {
                 $max = $pct_pool_remaining;
             }

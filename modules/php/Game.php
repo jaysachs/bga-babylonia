@@ -85,7 +85,7 @@ class Game extends Table
 
     public function getGameProgression(): int {
         $model = new Model($this->ps, $this->stats, 0);
-        return $model->getProgressionPercent();
+        return $model->getProgressionPercent(intval($this->getActivePlayerId()), $this->getNextPlayerTable());
     }
 
     /**
