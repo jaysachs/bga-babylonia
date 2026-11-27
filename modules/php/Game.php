@@ -85,7 +85,9 @@ class Game extends Table
 
     public function getGameProgression(): int {
         $model = new Model($this->ps, $this->stats, 0);
-        return $model->getProgressionPercent(intval($this->getActivePlayerId()), $this->getNextPlayerTable());
+        $sid = $this->gamestate->getCurrentMainStateId();
+        Log::error("main state class: {$sid}");
+        return $model->getProgressionPercent($sid, intval($this->getActivePlayerId()), $this->getNextPlayerTable());
     }
 
     /**

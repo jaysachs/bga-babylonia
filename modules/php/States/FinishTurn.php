@@ -35,7 +35,7 @@ class FinishTurn extends AbstractState
 {
     function __construct(Game $game)
     {
-        parent::__construct(game: $game, id: 12, type: StateType::GAME, updateGameProgression: true);
+        parent::__construct(game: $game, id: 12, type: StateType::GAME);
     }
 
     function onEnteringState(int $active_player_id): mixed

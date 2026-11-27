@@ -31,10 +31,7 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\UserException;
 use Bga\Games\babylonia\Game;
-use Bga\Games\babylonia\Model\Hex;
 use Bga\Games\babylonia\Model\Model;
-use Bga\Games\babylonia\Model\PieceType;
-use Bga\Games\babylonia\Model\RowCol;
 use Bga\Games\babylonia\Utils\Arrays;
 
 class PlayPieces extends AbstractState
@@ -105,7 +102,7 @@ class PlayPieces extends AbstractState
             $this->addStateArgs(
                 [
                     "_private"=> [
-                        $active_player_id => [ 
+                        $active_player_id => [
                             "handpos" => $move->handpos,
                             "original_piece" => $move->original_piece->value
                         ]

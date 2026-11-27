@@ -42,7 +42,6 @@ class SelectExtraTurn extends AbstractState
             type: StateType::ACTIVE_PLAYER,
             description: clienttranslate('${actplayer} may choose to take another turn'),
             descriptionMyTurn: clienttranslate('${you} must choose whether to take another turn'),
-            updateGameProgression: true,
         );
     }
 

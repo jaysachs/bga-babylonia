@@ -122,20 +122,26 @@ class Model
      * on number of remaining unscored cities.
      * @param array<int,int> $playerOrder
      */
-    public function getProgressionPercent(int $activePlayerId, array $playerOrder): int {
+    public function getProgressionPercent(int $gameStateId, int $activePlayerId, array $playerOrder): int {
         $max = 0;
         $playerInfos = $this->allPlayerInfo();
         $pid = $activePlayerId;
-        for ($i = 0; $i < count($playerInfos); ++$i) {
+        if ($gameStateId <> 2) {
+            // FIXME: work around bug where progression updated in all states
             $pid = $playerOrder[$pid];
+        }
+        for ($i = 0; $i < count($playerInfos); ++$i) {
             $pi = $playerInfos[$pid];
             $remaining = $pi->pool->size() + $pi->hand->size();
-            $pct_pool_remaining = 100 - intval(100.0 * $remaining / 30.0);
+            $pct_pool_remaining = 100.0 - 100.0 * $remaining / 30.0;
             // "nudge" downward for each player taking a turn before this player
             $pct_pool_remaining -= $i * 1.0;
+
+            $pct_pool_remaining = intval($pct_pool_remaining);
             if ($pct_pool_remaining > $max) {
                 $max = $pct_pool_remaining;
             }
+            $pid = $playerOrder[$pid];
         }
         if ($max == 100) { $max = 99; }
 

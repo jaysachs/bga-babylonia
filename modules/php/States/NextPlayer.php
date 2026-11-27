@@ -34,7 +34,7 @@ class NextPlayer extends AbstractState
 {
     function __construct(Game $game)
     {
-        parent::__construct(game: $game, id: 4, type: StateType::GAME, updateGameProgression: true);
+        parent::__construct(game: $game, id: 4, type: StateType::GAME);
     }
 
     function onEnteringState(): mixed
