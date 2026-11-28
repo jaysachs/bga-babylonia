@@ -123,26 +123,24 @@ class Model
      * @param array<int,int> $playerOrder
      */
     public function getProgressionPercent(int $gameStateId, int $activePlayerId, array $playerOrder): int {
-        $max = 0;
+        $max = 0.0;
         $playerInfos = $this->allPlayerInfo();
-        $pid = $activePlayerId;
-        if ($gameStateId <> 2) {
-            // FIXME: work around bug where progression updated in all states
-            $pid = $playerOrder[$pid];
-        }
+        $multiplier = 0.0; // 1.0;
+        $pid = $playerOrder[$activePlayerId];
         for ($i = 0; $i < count($playerInfos); ++$i) {
             $pi = $playerInfos[$pid];
             $remaining = $pi->pool->size() + $pi->hand->size();
             $pct_pool_remaining = 100.0 - 100.0 * $remaining / 30.0;
-            // "nudge" downward for each player taking a turn before this player
-            $pct_pool_remaining -= $i * 1.0;
 
-            $pct_pool_remaining = intval($pct_pool_remaining);
+            // "nudge" downward for each player taking a turn before this player
+            $pct_pool_remaining -= $i * $multiplier;
+
             if ($pct_pool_remaining > $max) {
                 $max = $pct_pool_remaining;
             }
             $pid = $playerOrder[$pid];
         }
+        $max = intval($max);
         if ($max == 100) { $max = 99; }
 
         $remaining_cities = $this->board()->cityCount();
