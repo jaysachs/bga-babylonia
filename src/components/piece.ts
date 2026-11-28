@@ -32,7 +32,11 @@ export class PieceManager {
     }
 
     createDiv(piece: PieceType, player?: BblPlayer, text?: string): HTMLElement {
-        return Html.div({ attrs: this.attr(piece, player), text: text });
+        return Html.div({
+           attrs: this.attr(piece, player),
+           title: piece == "hidden" || piece == "empty" ? undefined : _(piece),
+           text: text
+        });
     }
 
     private attr(piece: PieceType, player?: BblPlayer): AttrLike {
@@ -48,4 +52,3 @@ export class PieceManager {
         return Html.span({ title: translated, attrs: this.attr(piece, this.bga.players.getPlayerById(player_id ?? 0)) });
     }
 }
-

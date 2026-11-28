@@ -5,7 +5,7 @@ export interface AttrMaker {
 export type AttrLike = AttrMaker | Record<string, string>;
 
 export class Html {
-    private static makeElem(ty: string, args: { id?: string | undefined, text?: string | undefined, title?: string, attrs?: AttrLike, classes?: (string | string[]), style?: (string | string[]) }, ...children: (Node | undefined)[]): HTMLElement {
+    private static makeElem(ty: string, args: { id?: string | undefined, text?: string | undefined, title?: string | undefined, attrs?: AttrLike, classes?: (string | string[]), style?: (string | string[]) }, ...children: (Node | undefined)[]): HTMLElement {
         const e = document.createElement(ty);
         if (args.id) { e.id = args.id; }
         if (args.classes) {
@@ -35,7 +35,7 @@ export class Html {
         return e;
     }
 
-    public static div(args: { id?: string | undefined, text?: string | undefined, title?: string, attrs?: Record<string, string> | AttrLike, classes?: (string | string[]), style?: (string | string[]) }, ...children: (Node | undefined)[]) {
+    public static div(args: { id?: string | undefined, text?: string | undefined, title?: string | undefined, attrs?: Record<string, string> | AttrLike, classes?: (string | string[]), style?: (string | string[]) }, ...children: (Node | undefined)[]) {
         return this.makeElem('div', args, ...children);
     }
 
