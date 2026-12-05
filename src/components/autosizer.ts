@@ -19,7 +19,7 @@ export class Autosizer {
     static readonly LAYOUT_UNDER_BOARD = 'bbl_altflow';
 
     private handleResize() {
-        const pageRect = this.bga.gameui.getBoundingClientRectIgnoreZoom('page-content');
+        const pageRect = this.bga.gameui.getBoundingClientRectIgnoreZoom('pagesection_gameview');
         const vv = window.visualViewport!;
 
         const availWidth = pageRect.width;
