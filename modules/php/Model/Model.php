@@ -96,7 +96,7 @@ class Model
     /** @return array{player_infos:array<int,PlayerInfo>,board:Board,components:Components,turn_progress:TurnProgress,scored_city_count:int,turn_number:int} */
     private function &allData(): array {
         if ($this->_allData == null) {
-            $this->_allData = $this->ps->retrieveAllData($this->player_id);
+            $this->_allData = $this->ps->retrieveAllData();
             $turnProgress = $this->_allData["turn_progress"];
             $moves = [];
             $this->_allData["turn_progress"] = new TurnProgress($moves);
@@ -432,7 +432,7 @@ class Model
     }
 
     private function fetchCommittedOnly(): TurnProgress {
-        $this->_allData = $this->ps->retrieveAllData($this->player_id);
+        $this->_allData = $this->ps->retrieveAllData();
         $turnProgress = $this->turnProgress();
         $moves = [];
         $this->_allData["turn_progress"] = new TurnProgress($moves);

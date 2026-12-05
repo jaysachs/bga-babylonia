@@ -121,7 +121,7 @@ class PersistentStore
     }
 
     /** @return array{player_infos:array<int,PlayerInfo>,board:Board,components:Components,turn_progress:TurnProgress,scored_city_count:int,turn_number:int} */
-    public function retrieveAllData(int $player_id): array {
+    public function retrieveAllData(): array {
         $rows = $this->db->getObjectList("SELECT location, location_id, type, player_id, used, terrain FROM pieces ORDER BY location, location_id, player_id");
 
         /** @var Hex[] */

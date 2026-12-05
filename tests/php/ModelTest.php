@@ -74,17 +74,15 @@ class TestStore extends PersistentStore {
     /* overrides of PersistentStore */
 
     #[Override]
-    public function retrieveAllData(int $player_id): array
+    public function retrieveAllData(): array
     {
         return [
-            'hand' => $this->player_infos[$player_id]->hand,
             'board' => $this->board,
             'components' => $this->components,
             'player_infos' => $this->player_infos,
             'turn_progress' => $this->turnProgress,
             'scored_city_count' => 0,
             'turn_number' => $this->turn_number,
-            'pool' => new Pool([]),
         ];
     }
 
