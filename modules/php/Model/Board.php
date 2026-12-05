@@ -52,11 +52,8 @@ class Board
 
     private function maybeHexAt(int $rc): ?Hex
     {
-        if (!isset($this->hexes[$rc])) {
-            return null;
-        }
-        $hex = $this->hexes[$rc];
-        if ($hex->terrain == Terrain::UNUSED) {
+        $hex = $this->hexes[$rc] ?? null;
+        if ($hex === null || $hex->terrain == Terrain::UNUSED) {
             return null;
         }
         return $hex;
