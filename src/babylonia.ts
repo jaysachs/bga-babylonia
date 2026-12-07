@@ -37,8 +37,6 @@ export class Game extends BaseGame<BblPlayer, BblGamedatas> {
 
     override async setup(gamedatas: BblGamedatas) {
         super.setup(gamedatas);
-        console.log(Object.values(gamedatas.players).map(p => `${p.id} ${p.score}`));
-        console.log(Object.values(this.bga.gameui.gamedatas.players).map(p => `${p.id} ${p.score}`));
         this.tooltipManager.setup();
         this.playerPanelManager.setup();
         this.pieceManager.setup();
