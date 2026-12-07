@@ -29,7 +29,7 @@ namespace Bga\Games\babylonia\Model;
 
 class TurnProgress
 {
-    /** @param Move[] $moves */
+    /** @param list<Move> $moves */
     function __construct(public array &$moves = []) {}
 
     public function addMove(Move $move): void

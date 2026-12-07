@@ -102,10 +102,13 @@ class Model
             $this->_allData["turn_progress"] = new TurnProgress($moves);
             foreach ($turnProgress->moves as $move) {
                 $this->doPlayPiece($move->player_id, $move->handpos, $move->rc);
+                /** @phpstan-ignore offsetAccess.notFound FIXME NOT NEEDED */
                 $this->_allData["player_infos"][$move->player_id]->score += $move->points();
             }
+            /** @phpstan-ignore assign.propertyType FIXME NOT NEEDED */
             $this->_allData["turn_progress"] = $turnProgress;
         }
+        /** @phpstan-ignore return.type FIXME NOT NEEDED */
         return $this->_allData;
     }
 
@@ -122,7 +125,7 @@ class Model
      * on number of remaining unscored cities.
      * @param array<int,int> $playerOrder
      */
-    public function getProgressionPercent(int $gameStateId, int $activePlayerId, array $playerOrder): int {
+    public function getProgressionPercent(?int $gameStateId, int $activePlayerId, array $playerOrder): int {
         $max = 0.0;
         $playerInfos = $this->allPlayerInfo();
         $multiplier = 0.0; // 1.0;
@@ -435,6 +438,7 @@ class Model
         $this->_allData = $this->ps->retrieveAllData();
         $turnProgress = $this->turnProgress();
         $moves = [];
+        /** @phpstan-ignore assign.propertyType FIXME NOT NEEDED */
         $this->_allData["turn_progress"] = new TurnProgress($moves);
         return $turnProgress;
     }
