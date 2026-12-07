@@ -174,7 +174,7 @@ class PlayPieces extends AbstractState
         // For now, play randomly but legally
         $model = $this->createModel($playerId);
         if ($model->canEndTurn()) {
-            return EndOfTurnScoring::class;
+            return $this->actDonePlayPieces($playerId);
         }
 
         $pieces = $model->activePlayerInfo()->hand->pieces();
