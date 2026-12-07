@@ -54,12 +54,20 @@ export class Game extends BaseGame<BblPlayer, BblGamedatas> {
         this.bga.notifications.setupPromiseNotifications({
             // logger: console.log,
             handlers: [this, ...this.bga.states.getStateClasses()],
+            onStart: () => this.initializeScores(),
             onEnd: () => this.logManager.processLogs()
         });
         new Autosizer(this.bga).setup(mainElem)
             // FIXME: see if can make this not needed
             .then(() => this.logManager.processLogs())
             .then(() => console.debug('Game setup done'));
+    }
+
+    private initializedScores: boolean = false;
+    private initializeScores(): void {
+        if (this.initializedScores) { return; }
+        Object.values(this.bga.gameui.gamedatas.players).forEach(p => this.bga.playerPanels.getScoreCounter(p.player_id).setValue(Number(p.score)));
+        this.initializedScores = true;
     }
 
     private registerStates(): void {
