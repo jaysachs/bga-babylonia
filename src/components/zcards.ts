@@ -123,7 +123,7 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
     }
 
     public getZCardElement(ztype: ZType): HTMLElement {
-        return $(this.zcardId(ztype));
+        return $(this.zcardId(ztype))!;
     }
 
     private getZType(el: Element): ZType | undefined {

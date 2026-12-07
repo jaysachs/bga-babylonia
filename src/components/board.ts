@@ -201,7 +201,7 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
     }
 
     public hexDiv(rc: number): HTMLElement {
-        return $(this.hexDivId(rc));
+        return $(this.hexDivId(rc))!;
     }
 
     public markHexScored(rc: number): void {

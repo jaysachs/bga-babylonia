@@ -72,19 +72,19 @@ export class PlayerPanelManager {
     }
 
     public zcardsElement(player_id: number): HTMLElement {
-        return $(this.zcardsId(player_id));
+        return $(this.zcardsId(player_id))!;
     }
 
     public handcountElement(player_id: number): HTMLElement {
-        return $(this.handcountId(player_id));
+        return $(this.handcountId(player_id))!;
     }
 
     public poolcountElement(player_id: number): HTMLElement {
-        return $(this.poolcountId(player_id));
+        return $(this.poolcountId(player_id))!;
     }
 
     public citycountElement(player_id: number): HTMLElement {
-        return $(this.citycountId(player_id));
+        return $(this.citycountId(player_id))!;
 
     }
 
@@ -115,7 +115,7 @@ export class PlayerPanelManager {
     }
 
     public addZCard(player_id: number, zelem: HTMLElement): void {
-        $(this.zcardsId(player_id)).appendChild(zelem);
+        $(this.zcardsId(player_id))!.appendChild(zelem);
     }
 
     private player_board_ext(player_id: number): HTMLElement[] {

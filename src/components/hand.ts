@@ -116,7 +116,7 @@ export class HandManager extends BaseComponent<PieceInfo> {
     private refillSorted(hand: HandPiece[]): Promise<any> {
         const anims: AnimationList = [];
         console.debug("Refilling hand", hand);
-        console.debug("Current state: ", Array.from($('bbl_hand').children).map(d => "" + this.getLogicalPos(d) + " " + d.firstElementChild?.getAttribute('bbl_piece')));
+        console.debug("Current state: ", Array.from($('bbl_hand')!.children).map(d => "" + this.getLogicalPos(d) + " " + d.firstElementChild?.getAttribute('bbl_piece')));
         this.bga.gameui.gamedatas.hand = hand;
         hand = this.orderedHand(hand);
         console.debug("Sorted hand", hand);
@@ -166,7 +166,7 @@ export class HandManager extends BaseComponent<PieceInfo> {
         });
         return this.animationManager.playParallel(anims).then(() => {
             console.debug("Final state: ",
-                Array.from($('bbl_hand').children).map(d => "" + this.getLogicalPos(d) + " " + d.firstElementChild?.getAttribute('bbl_piece')));
+                Array.from($('bbl_hand')!.children).map(d => "" + this.getLogicalPos(d) + " " + d.firstElementChild?.getAttribute('bbl_piece')));
              return Promise.resolve(); } );
     }
 
