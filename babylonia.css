@@ -185,14 +185,14 @@ body {
     cursor: pointer;
 }
 
-#bbl_board > div.bbl_playable::before {
-    position: absolute;
-    right: 25%;
-    bottom: 10%;
-    content: '\2726';
-    color: #f3f3a0c0;
-    font-size: calc(0.33 * var(--bbl-hex-height));
-    z-index: 5;
+#bbl_board[bbl_piece] > div[bbl_terrain="RIVER"]:not(.bbl_playable):not(:has(div))::after,
+#bbl_board[bbl_piece] > div:not(.bbl_playable) > [bbl_piece^='field']::after {
+    background-image: repeating-linear-gradient(45deg, rgb(96 96 96 / 60%), rgb(96 96 96 / 60%) 2px, transparent 2px, transparent 4px) !important;
+    background-size: contain;
+    content: '';
+    display: inline-block;
+    height: var(--bbl-hex-height);
+    aspect-ratio: var(--bbl-hex-ratio);
 }
 
 @keyframes playable {
@@ -257,6 +257,19 @@ body {
 #bbl_board > div.bbl_played {
     filter: saturate(130%) contrast(130%);
 }
+
+/*
+#bbl_board > div.bbl_played::after {
+    position: absolute;
+    right: 25%;
+    bottom: 10%;
+    content: '\2726';
+    color: #f3f3a0c0;
+    font-size: calc(0.33 * var(--bbl-hex-height));
+    z-index: 5;
+}
+*/
+
 
 /* does this need the same ::after treatment as bbl_selected? */
 #bbl_board > div.bbl_in_network::after,
