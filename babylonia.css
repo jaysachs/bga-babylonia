@@ -185,8 +185,8 @@ body {
     cursor: pointer;
 }
 
-#bbl_board[bbl_piece] > div[bbl_terrain="RIVER"]:not(.bbl_playable):not(:has(div))::after,
-#bbl_board[bbl_piece] > div:not(.bbl_playable) > [bbl_piece^='field']::after {
+#bbl_board[bbl_selected_piece] > div[bbl_terrain="RIVER"]:not(.bbl_playable):not(:has(div))::after,
+#bbl_board[bbl_selected_piece] > div:not(.bbl_playable) > [bbl_piece^='field']::after {
     background-image: repeating-linear-gradient(45deg, rgb(96 96 96 / 60%), rgb(96 96 96 / 60%) 2px, transparent 2px, transparent 4px) !important;
     background-size: contain;
     content: '';
@@ -299,28 +299,28 @@ body {
     top: 0;
 }
 
-#bbl_board[bbl_piece$="_1"] > div.bbl_playable:hover::after {
+#bbl_board[bbl_selected_piece$="_1"] > div.bbl_playable:hover::after {
     filter: drop-shadow(white 0 0 0.02em) drop-shadow(#59412b var(--bbl-piece-shadow) var(--bbl-piece-shadow)) opacity(var(--bbl-playable-opacity));
 }
 [bbl_piece$="_1"] {
     filter: drop-shadow(white 0 0 0.02em) drop-shadow(#59412b var(--bbl-piece-shadow) var(--bbl-piece-shadow));
 }
 
-#bbl_board[bbl_piece$="_2"] > div.bbl_playable:hover::after {
+#bbl_board[bbl_selected_piece$="_2"] > div.bbl_playable:hover::after {
     filter: drop-shadow(black 0 0 0.02em) drop-shadow(#877810  var(--bbl-piece-shadow) var(--bbl-piece-shadow)) opacity(var(--bbl-playable-opacity));
 }
 [bbl_piece$="_2"] {
     filter: drop-shadow(black 0 0 0.02em) drop-shadow(#877810  var(--bbl-piece-shadow) var(--bbl-piece-shadow));
 }
 
-#bbl_board[bbl_piece$="_3"] > div.bbl_playable:hover::after {
+#bbl_board[bbl_selected_piece$="_3"] > div.bbl_playable:hover::after {
     filter: drop-shadow(black 0 0 0.02em) drop-shadow(#772f0c var(--bbl-piece-shadow) var(--bbl-piece-shadow)) opacity(var(--bbl-playable-opacity));
 }
 [bbl_piece$="_3"] {
     filter: drop-shadow(black 0 0 0.02em) drop-shadow(#772f0c var(--bbl-piece-shadow) var(--bbl-piece-shadow));
 }
 
-#bbl_board[bbl_piece$="_4"] > div.bbl_playable:hover::after {
+#bbl_board[bbl_selected_piece$="_4"] > div.bbl_playable:hover::after {
     filter: drop-shadow(black 0 0 0.02em) drop-shadow(#777777 var(--bbl-piece-shadow) var(--bbl-piece-shadow)) opacity(var(--bbl-playable-opacity));
 }
 [bbl_piece$="_4"] {
@@ -416,102 +416,102 @@ body {
  * Player piece sprites
  */
 
- #bbl_board[bbl_piece$="_1"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
+ #bbl_board[bbl_selected_piece$="_1"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
 [bbl_piece="hidden_1"] {
     background-position: -100% 0%;
 }
 
-#bbl_board[bbl_piece$="_2"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
+#bbl_board[bbl_selected_piece$="_2"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
 [bbl_piece="hidden_2"] {
     background-position: -100% -100%;
 }
 
-#bbl_board[bbl_piece$="_3"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
+#bbl_board[bbl_selected_piece$="_3"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
 [bbl_piece="hidden_3"] {
     background-position: -100% -200%;
 }
 
-#bbl_board[bbl_piece$="_4"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
+#bbl_board[bbl_selected_piece$="_4"] > div.bbl_playable[bbl_terrain="RIVER"]:hover::after,
 [bbl_piece="hidden_4"] {
     background-position: -100% -300%;
 }
 
-#bbl_board[bbl_piece="farmer_1"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="farmer_1"] > div.bbl_playable:hover::after,
 [bbl_piece="farmer_1"] {
     background-position: 0% 0%;
 }
 
-#bbl_board[bbl_piece="farmer_2"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="farmer_2"] > div.bbl_playable:hover::after,
 [bbl_piece="farmer_2"] {
     background-position: 0% -100%;
 }
 
-#bbl_board[bbl_piece="farmer_3"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="farmer_3"] > div.bbl_playable:hover::after,
 [bbl_piece="farmer_3"] {
     background-position: 0% -200%;
 }
 
-#bbl_board[bbl_piece="farmer_4"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="farmer_4"] > div.bbl_playable:hover::after,
 [bbl_piece="farmer_4"] {
     background-position: 0% -300%;
 }
 
-#bbl_board[bbl_piece="merchant_1"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="merchant_1"] > div.bbl_playable:hover::after,
 [bbl_piece="merchant_1"] {
     background-position: -200% 0%;
 }
 
-#bbl_board[bbl_piece="merchant_2"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="merchant_2"] > div.bbl_playable:hover::after,
 [bbl_piece="merchant_2"] {
     background-position: -200% -100%;
 }
 
-#bbl_board[bbl_piece="merchant_3"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="merchant_3"] > div.bbl_playable:hover::after,
 [bbl_piece="merchant_3"] {
     background-position: -200% -200%;
 }
 
-#bbl_board[bbl_piece="merchant_4"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="merchant_4"] > div.bbl_playable:hover::after,
 [bbl_piece="merchant_4"] {
     background-position: -200% -300%;
 }
 
-#bbl_board[bbl_piece="servant_1"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="servant_1"] > div.bbl_playable:hover::after,
 [bbl_piece="servant_1"] {
     background-position: -500% 0%;
 }
 
-#bbl_board[bbl_piece="servant_2"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="servant_2"] > div.bbl_playable:hover::after,
 [bbl_piece="servant_2"] {
     background-position: -500% -100%;
 }
 
-#bbl_board[bbl_piece="servant_3"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="servant_3"] > div.bbl_playable:hover::after,
 [bbl_piece="servant_3"] {
     background-position: -500% -200%;
 }
 
-#bbl_board[bbl_piece="servant_4"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="servant_4"] > div.bbl_playable:hover::after,
 [bbl_piece="servant_4"] {
     background-position: -500% -300%;
 }
 
-#bbl_board[bbl_piece="priest_1"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="priest_1"] > div.bbl_playable:hover::after,
 [bbl_piece="priest_1"] {
     background-position: -400% 0%;
 }
 
-#bbl_board[bbl_piece="priest_2"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="priest_2"] > div.bbl_playable:hover::after,
 [bbl_piece="priest_2"] {
     background-position: -400% -100%;
 }
 
-#bbl_board[bbl_piece="priest_3"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="priest_3"] > div.bbl_playable:hover::after,
 [bbl_piece="priest_3"] {
     background-position: -400% -200%;
 }
 
-#bbl_board[bbl_piece="priest_4"] > div.bbl_playable:hover::after,
+#bbl_board[bbl_selected_piece="priest_4"] > div.bbl_playable:hover::after,
 [bbl_piece="priest_4"] {
     background-position: -400% -300%;
 }

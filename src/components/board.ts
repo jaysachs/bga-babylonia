@@ -41,7 +41,7 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
     private static readonly SCORED = 'bbl_scored';
     private static readonly SELECTABLE = 'bbl_selectable';
     private static readonly HIGHLIGHTED = 'bbl_highlighted';
-    private static readonly SELECTED_PIECE = 'bbl_piece';
+    private static readonly SELECTED_PIECE = 'bbl_selected_piece';
     private static readonly PREVIOUSLY_PLAYED = 'bbl_played';
 
     private highlightMoves: boolean = false;
