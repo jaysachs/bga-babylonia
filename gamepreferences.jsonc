@@ -42,6 +42,6 @@
             "name": "In turn based games"
         }
     },
-    "default": 0
+    "default": 1
   }
 }
