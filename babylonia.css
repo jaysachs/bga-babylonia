@@ -244,32 +244,17 @@ body {
     background-size: contain;
 }
 #bbl_board > div.bbl_played:has([bbl_piece$="_1"])::after {
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(168,58,58)' stroke-dasharray='10 0' stroke-width='18' /></svg>");
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(198,198,198)' stroke-dasharray='10 0' stroke-width='18' /></svg>");
 }
-#bbl_board > div.bbl_played:has([bbl_piece$="_4"])::after {
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(128,38,38)' stroke-dasharray='10 0' stroke-width='18' /></svg>");
-}
+#bbl_board > div.bbl_played:has([bbl_piece$="_4"])::after,
 #bbl_board > div.bbl_played:has([bbl_piece$="_2"])::after,
 #bbl_board > div.bbl_played:has([bbl_piece$="_3"])::after {
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(28,28,28)' stroke-dasharray='10 0' stroke-width='18' /></svg>") !important;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(58,58,58)' stroke-dasharray='10 0' stroke-width='18' /></svg>") !important;
 }
 
 #bbl_board > div.bbl_played {
     filter: saturate(130%) contrast(130%);
 }
-
-/*
-#bbl_board > div.bbl_played::after {
-    position: absolute;
-    right: 25%;
-    bottom: 10%;
-    content: '\2726';
-    color: #f3f3a0c0;
-    font-size: calc(0.33 * var(--bbl-hex-height));
-    z-index: 5;
-}
-*/
-
 
 /* does this need the same ::after treatment as bbl_selected? */
 #bbl_board > div.bbl_in_network::after,

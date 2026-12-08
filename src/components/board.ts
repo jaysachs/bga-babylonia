@@ -212,17 +212,12 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
         if (!this.highlightMoves) { return; }
         const currPid = this.bga.players.getCurrentPlayerId();
 
-        // don't show for non-players
-        if (!this.bga.gameui.gamedatas.players[currPid]) { return; }
-
         this.boardDiv.querySelectorAll(`.${BoardManager.PREVIOUSLY_PLAYED}`)
             .forEach(el => el.classList.remove(BoardManager.PREVIOUSLY_PLAYED));
         Object.entries(moves).forEach((mv) => {
-            // if (Number(mv[0]) !== currPid) {
-                mv[1].forEach(rc => {
-                    this.boardDiv.querySelector('#' + this.hexDivId(rc))?.classList.add(BoardManager.PREVIOUSLY_PLAYED)
-                })
-            // }
+            mv[1].forEach(rc => {
+                this.boardDiv.querySelector('#' + this.hexDivId(rc))?.classList.add(BoardManager.PREVIOUSLY_PLAYED)
+            })
         });
     }
 
