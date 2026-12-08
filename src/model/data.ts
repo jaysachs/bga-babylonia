@@ -50,6 +50,6 @@ export interface BblGamedatas extends Gamedatas<BblPlayer> {
     translated_pieces: Record<PieceType, string>;
     potential_city_scoring: PotentialCityScoring;
     captured_city_count: number;
-    // player_id => player_id => rowcols played recently
-    prev_moves: Record<number,Record<number,number[]>>;
+    // player_id => rowcols played recently
+    prev_moves: Record<number,number[]>;
 }

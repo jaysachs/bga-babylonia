@@ -40,7 +40,7 @@ class StartTurn extends AbstractState
     /** @return array<string,mixed> */
     function getArgs(int $active_player_id): array {
         return [
-            "prev_moves" => $this->createModel($active_player_id)->previousMoveRowCols($this->game->getNextPlayerTable())
+            "prev_moves" => $this->createModel($active_player_id)->previousMoveRowCols()
         ];
     }
 

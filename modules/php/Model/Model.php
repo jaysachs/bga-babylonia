@@ -489,26 +489,10 @@ class Model
     }
 
     /**
-     * @param array<int,int> $playerTableOrder
-     * @return array<int,array<int,list<int>>> playerid => (playerid => [rowcols])
+     * @return array<int,list<int>> playerid => [rowcols]
      */
-    public function previousMoveRowCols(array $playerTableOrder): array {
-        $playerMoves = $this->ps->previousMoveRowCols();
-
-        // $pid = $this->player_id;
-        // if (!isset($playerTableOrder[$pid])) {
-        //     return [];
-        // }
-        $pids = array_filter(array_keys($playerTableOrder), fn ($p) => $p !== 0);
-        $firstPlayer = $playerTableOrder[0];
-        $result = array_fill_keys($pids, []);
-        foreach ($pids as $pid) {
-            $p = $pid;
-            while (($p = $playerTableOrder[$p]) !== $firstPlayer) {
-                $result[$pid][$p] = $playerMoves[$p];
-            }
-        }
-        return $result;
+    public function previousMoveRowCols(): array {
+        return $this->ps->previousMoveRowCols();
     }
 
     /* return true if game should end */

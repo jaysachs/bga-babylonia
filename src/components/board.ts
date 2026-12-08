@@ -74,7 +74,7 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
             }
         }
         this.boardDiv.addEventListener('click', async e => this.onBoardClicked(e));
-        this.updateOthersMoves(this.bga.gameui.gamedatas.prev_moves[this.bga.players.getCurrentPlayerId()]);
+        this.updateOthersMoves(this.bga.gameui.gamedatas.prev_moves);
 
         return this.boardDiv;
     }
@@ -203,15 +203,21 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
         }
     }
 
-    public updateOthersMoves(moves: Record<number,number[]> | undefined) {
-        if (!moves) { return; }
+    public updateOthersMoves(moves: Record<number,number[]>) {
+        const currPid = this.bga.players.getCurrentPlayerId();
+
+        // don't show for non-players
+        if (!this.bga.gameui.gamedatas.players[currPid]) { return; }
+
         this.boardDiv.querySelectorAll(`.${BoardManager.PREVIOUSLY_PLAYED}`)
             .forEach(el => el.classList.remove(BoardManager.PREVIOUSLY_PLAYED));
-        console.log(moves);
-        Object.values(moves).forEach(rcs => rcs.forEach(rc => {
-            console.log("going to ", rc);
-            this.hexDiv(rc)?.classList.add(BoardManager.PREVIOUSLY_PLAYED) }
-        ));
+        Object.entries(moves).forEach((mv) => {
+            if (Number(mv[0]) !== currPid) {
+                mv[1].forEach(rc => {
+                    this.boardDiv.querySelector('#' + this.hexDivId(rc))?.classList.add(BoardManager.PREVIOUSLY_PLAYED)
+                })
+            }
+        });
     }
 
     public hexDiv(rc: number): HTMLElement {
