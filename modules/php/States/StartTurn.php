@@ -32,9 +32,16 @@ use Bga\Games\babylonia\Game;
 
 class StartTurn extends AbstractState
 {
-    function __construct(Game $game)
+    function __construct(private Game $game)
     {
         parent::__construct(game: $game, id: 2, type: StateType::GAME, updateGameProgression: true);
+    }
+
+    /** @return array<string,mixed> */
+    function getArgs(int $active_player_id): array {
+        return [
+            "prev_moves" => $this->createModel($active_player_id)->previousMoveRowCols($this->game->getNextPlayerTable())
+        ];
     }
 
     function onEnteringState(int $active_player_id): mixed {

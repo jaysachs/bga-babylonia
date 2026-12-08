@@ -224,12 +224,30 @@ class PersistentStore
         $this->db->execute("UPDATE pieces SET used=TRUE WHERE location='BOARD' and location_id=$rc");
     }
 
-    public function markTurnCompleted(int $player_id): void
+    /** @param list<Move> $moves */
+    public function markTurnCompleted(int $player_id, array $moves): void
     {
         $sql = "DELETE FROM turn_progress
                 WHERE player_id=$player_id";
         $this->db->execute($sql);
         $this->globals->inc(self::GLOBAL_TURN, 1);
+        $this->globals->set("lastMove-{$player_id}", array_map(fn (Move $move) => $move->rc, $moves));
+    }
+
+    /**
+     * @return array<int,list<int>>
+     */
+    public function previousMoveRowCols(): array {
+        $data = $this->globals->getAll();
+        $result = [];
+        foreach ($data as $name => $value) {
+            if (str_starts_with($name, "lastMove-")) {
+                $pid = intval(substr($name, 9));
+                $result[$pid] = $value;
+            }
+        }
+        /** @phpstan-ignore return.type */
+        return $result;
     }
 
     public function deleteSingleMove(Move $move): void

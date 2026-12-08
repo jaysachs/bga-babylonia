@@ -186,6 +186,7 @@ class Game extends Table
             'translated_pieces' => $translated,
             'potential_city_scoring' => $model->potentialCityScoring(),
             'captured_city_count' => $total_captured_city_count,
+            'prev_moves' => $model->previousMoveRowCols($this->getNextPlayerTable()),
             'ziggurat_cards' =>
                 array_map(
                     function ($z) {

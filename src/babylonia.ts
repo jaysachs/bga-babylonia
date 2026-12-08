@@ -16,6 +16,7 @@ import { BoardManager } from './components/board';
 import { PlayerPanelManager } from './components/player_panel';
 import { range } from './libs/utils';
 import { Autosizer } from './components/autosizer';
+import { StartTurnState } from './states/start_turn';
 
 /** Game class */
 export class Game extends BaseGame<BblPlayer, BblGamedatas> {
@@ -71,6 +72,8 @@ export class Game extends BaseGame<BblPlayer, BblGamedatas> {
     private registerStates(): void {
         this.bga.states.register('SelectExtraTurn',
             new SelectExtraTurnState(this.bga, this.animationManager, this.pieceManager, this.boardManager, this.handManager, this.zcardManager, this.playerPanelManager));
+        this.bga.states.register('StartTurn',
+            new StartTurnState(this.bga, this.animationManager, this.pieceManager, this.boardManager, this.handManager, this.zcardManager, this.playerPanelManager));
         this.bga.states.register('FinishTurn',
             new FinishTurnState(this.bga, this.animationManager, this.pieceManager, this.boardManager, this.handManager, this.zcardManager, this.playerPanelManager));
         this.bga.states.register('EndOfTurnScoring',

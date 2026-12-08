@@ -42,6 +42,7 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
     private static readonly SELECTABLE = 'bbl_selectable';
     private static readonly HIGHLIGHTED = 'bbl_highlighted';
     private static readonly SELECTED_PIECE = 'bbl_piece';
+    private static readonly PREVIOUSLY_PLAYED = 'bbl_played';
 
     public setup(): HTMLElement {
         this.textFormatter.registerFormatter('hex', (args) => this.renderHexArg(args.hex));
@@ -73,6 +74,8 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
             }
         }
         this.boardDiv.addEventListener('click', async e => this.onBoardClicked(e));
+        this.updateOthersMoves(this.bga.gameui.gamedatas.prev_moves[this.bga.players.getCurrentPlayerId()]);
+
         return this.boardDiv;
     }
 
@@ -198,6 +201,17 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
                 console.error("asking field points for non-field: ", piece);
                 return 0;
         }
+    }
+
+    public updateOthersMoves(moves: Record<number,number[]> | undefined) {
+        if (!moves) { return; }
+        this.boardDiv.querySelectorAll(`.${BoardManager.PREVIOUSLY_PLAYED}`)
+            .forEach(el => el.classList.remove(BoardManager.PREVIOUSLY_PLAYED));
+        console.log(moves);
+        Object.values(moves).forEach(rcs => rcs.forEach(rc => {
+            console.log("going to ", rc);
+            this.hexDiv(rc)?.classList.add(BoardManager.PREVIOUSLY_PLAYED) }
+        ));
     }
 
     public hexDiv(rc: number): HTMLElement {

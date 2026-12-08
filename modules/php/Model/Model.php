@@ -102,13 +102,13 @@ class Model
             $this->_allData["turn_progress"] = new TurnProgress($moves);
             foreach ($turnProgress->moves as $move) {
                 $this->doPlayPiece($move->player_id, $move->handpos, $move->rc);
-                /** @phpstan-ignore offsetAccess.notFound FIXME NOT NEEDED */
+                /**  FIXME NOT NEEDED @phpstan-ignore offsetAccess.notFound */
                 $this->_allData["player_infos"][$move->player_id]->score += $move->points();
             }
-            /** @phpstan-ignore assign.propertyType FIXME NOT NEEDED */
+            /**  FIXME NOT NEEDED @phpstan-ignore assign.propertyType */
             $this->_allData["turn_progress"] = $turnProgress;
         }
-        /** @phpstan-ignore return.type FIXME NOT NEEDED */
+        /**  FIXME NOT NEEDED @phpstan-ignore return.type */
         return $this->_allData;
     }
 
@@ -438,7 +438,7 @@ class Model
         $this->_allData = $this->ps->retrieveAllData();
         $turnProgress = $this->turnProgress();
         $moves = [];
-        /** @phpstan-ignore assign.propertyType FIXME NOT NEEDED */
+        /** FIXME NOT NEEDED @phpstan-ignore assign.propertyType */
         $this->_allData["turn_progress"] = new TurnProgress($moves);
         return $turnProgress;
     }
@@ -485,7 +485,30 @@ class Model
         $this->stats->PLAYER_AVERAGE_PIECES_PLAYED_PER_TURN->set($pid, ($sum + $numplayed) / $numturns);
 
         // delete turn progress
-        $this->ps->markTurnCompleted($this->player_id);
+        $this->ps->markTurnCompleted($this->player_id, $moves);
+    }
+
+    /**
+     * @param array<int,int> $playerTableOrder
+     * @return array<int,array<int,list<int>>> playerid => (playerid => [rowcols])
+     */
+    public function previousMoveRowCols(array $playerTableOrder): array {
+        $playerMoves = $this->ps->previousMoveRowCols();
+
+        // $pid = $this->player_id;
+        // if (!isset($playerTableOrder[$pid])) {
+        //     return [];
+        // }
+        $pids = array_filter(array_keys($playerTableOrder), fn ($p) => $p !== 0);
+        $firstPlayer = $playerTableOrder[0];
+        $result = array_fill_keys($pids, []);
+        foreach ($pids as $pid) {
+            $p = $pid;
+            while (($p = $playerTableOrder[$p]) !== $firstPlayer) {
+                $result[$pid][$p] = $playerMoves[$p];
+            }
+        }
+        return $result;
     }
 
     /* return true if game should end */
