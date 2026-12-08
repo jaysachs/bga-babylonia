@@ -1,7 +1,6 @@
 import { PieceType } from "../model/data";
 import { AnimationList } from "../libs/more-animations";
 import { BabyloniaState } from "./base";
-import { PieceManager } from "../components/piece";
 import { PieceInfo } from "../components/hand";
 import { HexSelectionData } from "../components/board";
 
@@ -10,6 +9,7 @@ interface PlayStateArgs {
     allowedMoves: Record<string, number[]>;
     canUndo: boolean;
     potential_city_scoring: Record<string, Record<string, number>>;
+//    prev_moves: Record<number,number[]>;
 }
 
 export class PlayPiecesState extends BabyloniaState {
@@ -53,6 +53,7 @@ export class PlayPiecesState extends BabyloniaState {
             field_points: number;
             ziggurat_points: number;
             touched_ziggurats: number[];
+            prev_moves: Record<number,number[]>;
             playState: PlayStateArgs;
         }
     ) {
@@ -102,6 +103,7 @@ export class PlayPiecesState extends BabyloniaState {
         this.bga.playerPanels.getScoreCounter(args.player_id).incValue(args.points);
 
         this.playerPanelManager.updateHandCount(args);
+        this.boardManager.updateOthersMoves(args.prev_moves);
         this.doEnterState(args.playState);
     }
 
@@ -110,6 +112,7 @@ export class PlayPiecesState extends BabyloniaState {
             points: number;
             player_id: number;
             rc: number;
+            prev_moves: Record<number,number[]>;
             playState: PlayStateArgs;
             original_piece?: PieceType;
             handpos?: number;
@@ -150,6 +153,7 @@ export class PlayPiecesState extends BabyloniaState {
         this.playerPanelManager.updateHandCount(args);
         this.bga.playerPanels.getScoreCounter(args.player_id).incValue(-args.points);
 
+        this.boardManager.updateOthersMoves(args.prev_moves);
         this.doEnterState(args.playState);
     }
 

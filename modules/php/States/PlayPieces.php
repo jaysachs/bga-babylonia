@@ -53,8 +53,9 @@ class PlayPieces extends AbstractState
      */
     private function addStateArgs(array $args, Model $model, int $active_player_id): array {
         $args["playState"] = [
-            "potential_city_scoring" => $model->potentialCityScoring()
+            "potential_city_scoring" => $model->potentialCityScoring(),
         ];
+        $args["prev_moves"] = $this->createModel($active_player_id)->previousMoveRowCols();
 
         $priv = &$args["_private"];
         /** @phpstan-ignore offsetAccess.nonOffsetAccessible */

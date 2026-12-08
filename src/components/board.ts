@@ -44,9 +44,13 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
     private static readonly SELECTED_PIECE = 'bbl_piece';
     private static readonly PREVIOUSLY_PLAYED = 'bbl_played';
 
+    private highlightMoves: boolean = false;
+
     public setup(): HTMLElement {
         this.textFormatter.registerFormatter('hex', (args) => this.renderHexArg(args.hex));
         this.logManager.registerProcessor('[bbl_hex]', (e) => this.addHexHover(e));
+
+        this.highlightMoves = this.bga.userPreferences.get(131) == 1;
 
         this.boardDiv = Html.div({id: 'bbl_board'});
         for (const hex of this.bga.gameui.gamedatas.board) {
@@ -204,6 +208,7 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
     }
 
     public updateOthersMoves(moves: Record<number,number[]>) {
+        if (!this.highlightMoves) { return; }
         const currPid = this.bga.players.getCurrentPlayerId();
 
         // don't show for non-players
@@ -212,11 +217,11 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
         this.boardDiv.querySelectorAll(`.${BoardManager.PREVIOUSLY_PLAYED}`)
             .forEach(el => el.classList.remove(BoardManager.PREVIOUSLY_PLAYED));
         Object.entries(moves).forEach((mv) => {
-            if (Number(mv[0]) !== currPid) {
+            // if (Number(mv[0]) !== currPid) {
                 mv[1].forEach(rc => {
                     this.boardDiv.querySelector('#' + this.hexDivId(rc))?.classList.add(BoardManager.PREVIOUSLY_PLAYED)
                 })
-            }
+            // }
         });
     }
 

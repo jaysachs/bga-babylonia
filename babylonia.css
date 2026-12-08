@@ -241,8 +241,12 @@ body {
     top: 0;
     height: var(--bbl-hex-height);
     aspect-ratio: var(--bbl-hex-ratio);
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><polygon points='8,86 48,8 148,8 190,86 148,164 48,164' fill='none' stroke='rgb(238,128,238)' stroke-dasharray='10 8' stroke-width='16' /></svg>") !important;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(128,38,38)' stroke-dasharray='10 0' stroke-width='18' /></svg>") !important;
     background-size: contain;
+}
+
+#bbl_board > div.bbl_played {
+    filter: saturate(150%) contrast(150%);
 }
 
 /* does this need the same ::after treatment as bbl_selected? */

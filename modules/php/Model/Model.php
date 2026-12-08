@@ -492,7 +492,13 @@ class Model
      * @return array<int,list<int>> playerid => [rowcols]
      */
     public function previousMoveRowCols(): array {
-        return $this->ps->previousMoveRowCols();
+        $result = $this->ps->previousMoveRowCols();
+        $tp = $this->turnProgress();
+        if (count($tp->moves) > 0) {
+            $pid = $tp->moves[0]->player_id;
+            $result[$pid] = array_map(fn ($move) => $move->rc, $tp->moves);
+        }
+        return $result;
     }
 
     /* return true if game should end */
