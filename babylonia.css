@@ -241,12 +241,19 @@ body {
     top: 0;
     height: var(--bbl-hex-height);
     aspect-ratio: var(--bbl-hex-ratio);
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(128,38,38)' stroke-dasharray='10 0' stroke-width='18' /></svg>") !important;
     background-size: contain;
+}
+#bbl_board > div.bbl_played:has([bbl_piece$="_1"])::after,
+#bbl_board > div.bbl_played:has([bbl_piece$="_4"])::after {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(128,38,38)' stroke-dasharray='10 0' stroke-width='18' /></svg>");
+}
+#bbl_board > div.bbl_played:has([bbl_piece$="_2"])::after,
+#bbl_board > div.bbl_played:has([bbl_piece$="_3"])::after {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='173' ><circle cx='100' cy='86' r='86' fill='none' stroke='rgb(28,28,28)' stroke-dasharray='10 0' stroke-width='18' /></svg>") !important;
 }
 
 #bbl_board > div.bbl_played {
-    filter: saturate(150%) contrast(150%);
+    filter: saturate(130%) contrast(130%);
 }
 
 /* does this need the same ::after treatment as bbl_selected? */
