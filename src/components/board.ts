@@ -50,7 +50,8 @@ export class BoardManager extends BaseComponent<HexSelectionData> {
         this.textFormatter.registerFormatter('hex', (args) => this.renderHexArg(args.hex));
         this.logManager.registerProcessor('[bbl_hex]', (e) => this.addHexHover(e));
 
-        this.highlightMoves = this.bga.userPreferences.get(131) == 1;
+        const hmPref = this.bga.userPreferences.get(131);
+        this.highlightMoves = hmPref == 1 || (hmPref == 2 && this.bga.tableOptions.isTurnBased());
 
         this.boardDiv = Html.div({id: 'bbl_board'});
         for (const hex of this.bga.gameui.gamedatas.board) {
