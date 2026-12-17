@@ -103,7 +103,7 @@ body {
 }
 
 #bbl_zcard_selector > div:has(> div[bbl_ztype]:not(.bbl_selected):hover) {
-    border-color: #44bb5599;
+    border-color: #44bb5566;
     cursor: pointer;
 }
 
@@ -671,11 +671,6 @@ body {
     grid-template-columns: 1fr;
 }
 
-#bbl_available_zcards.bbl_selecting > div:has(> div[bbl_ztype]) {
-    cursor: pointer;
-    border-color: #44dd4fcc;
-}
-
 #bbl_available_zcards > div {
     display: inline-block;
     border: calc(var(--bbl-zcard-height)/48) solid transparent;
@@ -683,10 +678,6 @@ body {
     aspect-ratio: var(--bbl-zcard-aspect-ratio);
     background-clip: content-box;
     background-color: #ffffff60;
-}
-
-#bbl_available_zcards.bbl_selecting > div:has(> div.bbl_selected) {
-    border-color: yellow;
 }
 
 /*
