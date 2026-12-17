@@ -89,14 +89,22 @@ body {
 
 #bbl_zcard_selector > div:has(> div.bbl_selected) {
     border-color: #44bb55;
-    border-style: ridge;
 }
 
 #bbl_zcard_selector > div {
-    border-width: 0.8vw;
-    border-style: solid;
-    border-color: #ffffff00;
+    border-width: calc(var(--bbl-zcard-height) * 0.1);
+    border-style: ridge;
+    border-color: #0000;
     margin: 0.2vw;
+}
+
+#bbl_zcard_selector > div > div[bbl_ztype] {
+    cursor: pointer;
+}
+
+#bbl_zcard_selector > div:has(> div[bbl_ztype]:not(.bbl_selected):hover) {
+    border-color: #44bb5599;
+    cursor: pointer;
 }
 
 #bbl_zcard_selector > div > div {

@@ -59,7 +59,7 @@ export class SelectZigguratCardState extends BabyloniaState {
         const dest = this.playerPanelManager.zcardsElement(args.player_id);
         this.zcardManager.unselectAll();
         const zelem = this.zcardManager.getZCardElement(args.zcard);
-
+        await this.zcardManager.selectionMade(args.zcard);
         await this.animationManager.slideAndAttach(zelem, dest, { toPlaceholder: 'off' })
         this.bga.playerPanels.getScoreCounter(args.player_id).incValue(args.points);
         if (args.cardused) {
