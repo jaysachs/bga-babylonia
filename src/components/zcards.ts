@@ -11,7 +11,6 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
 
     private zcardTooltips = new Map<string, string>();
     private selectionEl: HTMLElement;
-    private static readonly SELECTING = 'bbl_selecting';
 
     private zcardId(type: string): string {
         return `bbl_${type}`;
@@ -61,7 +60,6 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
 
     public startSelecting(): void {
         this.controller = new AbortController();
-//        this.selectionEl.classList.add(ZCardManager.SELECTING);
         this.selectionEl.parentElement!.style.display = 'initial';
         this.selectionEl.addEventListener('click', this.onZCardClicked.bind(this), { signal: this.controller.signal });
     }
@@ -80,7 +78,6 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
     }
 
     public stopSelecting(): void {
-//        this.selectionEl.classList.remove(ZCardManager.SELECTING);
         this.selectionEl.parentElement!.style.display = 'none';
         this.controller.abort();
     }
