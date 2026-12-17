@@ -41,11 +41,14 @@ export class Game extends BaseGame<BblPlayer, BblGamedatas> {
         this.tooltipManager.setup();
         this.playerPanelManager.setup();
         this.pieceManager.setup();
+
+        const zcardEls = this.zcardManager.setup();
         // FIXME: consider separating setup from Html generation
         const mainElem = this.makeHtml(
                 this.boardManager.setup(),
                 this.handManager.setup(),
-                this.zcardManager.setup());
+                zcardEls.boardEl);
+        this.bga.gameArea.getElement().appendChild(zcardEls.selectionEl);
         this.bga.gameArea.getElement().appendChild(mainElem);
 
         this.registerStates();

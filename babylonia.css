@@ -60,6 +60,17 @@ body {
     --bbl-playable-opacity: 0.66;
 }
 
+#game_play_area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#bbl_zcard_selector_container {
+    display: none;
+}
+
 #bbl_zcard_selector {
     /*
     display: grid;
@@ -68,8 +79,6 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
-    /*    width: var(--bbl-board-width); */
-    width: 100%;
     background:
         linear-gradient(10deg, #fffa, #f3f3f3bb, #fff2),
         var(--bbl-hand-bg);

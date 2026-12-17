@@ -10,7 +10,8 @@ import { LogManager } from "../libs/logmanager";
 export class ZCardManager extends BaseComponent<ZType | undefined> {
 
     private zcardTooltips = new Map<string, string>();
-    private mainDiv: HTMLElement;
+    private boardEl: HTMLElement;
+    private selectionEl: HTMLElement;
     private static readonly SELECTING = 'bbl_selecting';
 
     private zcardId(type: string): string {
@@ -23,41 +24,51 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
             private readonly playerPanelManager: PlayerPanelManager,
             private readonly tooltipManager: TooltipManager) {
         super();
-        this.mainDiv = Html.div({});
+        this.boardEl = Html.div({});
+        this.selectionEl = Html.div({});
     }
 
-    public setup(): HTMLElement {
+    public setup(): { boardEl: HTMLElement, selectionEl: HTMLElement } {
         this.textFormatter.registerFormatter('zcard', (args) => this.renderZCardArg(args.zcard));
         this.logManager.registerProcessor('[bbl_ztype]', (e) => this.addZCardHover(e));
         const zcards = this.bga.gameui.gamedatas.ziggurat_cards;
 
-        this.mainDiv = Html.div({id: 'bbl_available_zcards'});
+        this.boardEl = Html.div({id: 'bbl_available_zcards'});
+        const selectionContainerEl = Html.div({ id: 'bbl_zcard_selector_container' });
+        this.selectionEl = Html.div({ id: 'bbl_zcard_selector' });
+        selectionContainerEl.appendChild(this.selectionEl);
         for (let zcard of zcards) {
-            const zcont =this.mainDiv.appendChild(Html.div({}));
+            const zcont = this.boardEl.appendChild(Html.div({}));
             const zelem = Html.div({ attrs: this.attr(zcard.type, zcard.used), id: this.zcardId(zcard.type) /* , title: _(zcard.tooltip) */});
+
+            const zscont = this.selectionEl.appendChild(Html.div({}));
+            const zselem = Html.div({ attrs: this.attr(zcard.type, zcard.used), id: this.zcardId(zcard.type) /* , title: _(zcard.tooltip) */});
 
             if (zcard.owning_player_id != 0) {
                 this.playerPanelManager.addZCard(zcard.owning_player_id, zelem);
+                zscont.appendChild(Html.div({}));
             } else {
                 zcont.appendChild(zelem);
+                zscont.appendChild(zselem);
             }
 
             this.zcardTooltips.set(zcard.type, _(zcard.tooltip));
             this.tooltipManager.add(zelem, this.zcardTooltip(zcard));
         }
-        return this.mainDiv;
+
+        return { boardEl: this.boardEl, selectionEl: selectionContainerEl };
     }
 
     private controller = new AbortController();
 
     public startSelecting(): void {
-        this.mainDiv.classList.add(ZCardManager.SELECTING);
+        this.boardEl.classList.add(ZCardManager.SELECTING);
         this.controller = new AbortController();
-        this.mainDiv.addEventListener('click', this.onZCardClicked.bind(this), { signal: this.controller.signal });
+        this.boardEl.addEventListener('click', this.onZCardClicked.bind(this), { signal: this.controller.signal });
     }
 
     public stopSelecting(): void {
-        this.mainDiv.classList.remove(ZCardManager.SELECTING);
+        this.boardEl.classList.remove(ZCardManager.SELECTING);
         this.controller.abort();
     }
 
@@ -131,7 +142,7 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
     }
 
     public unselectAll(): void {
-        Array.from(this.mainDiv.children).forEach(e => e.firstElementChild?.classList.remove(Css.SELECTED));
+        Array.from(this.boardEl.children).forEach(e => e.firstElementChild?.classList.remove(Css.SELECTED));
     }
 
     public setUsed(zcard: ZType, used: boolean) {
