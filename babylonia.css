@@ -60,6 +60,42 @@ body {
     --bbl-playable-opacity: 0.66;
 }
 
+#bbl_zcard_selector {
+    /*
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+   */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    /*    width: var(--bbl-board-width); */
+    width: 100%;
+    background:
+        linear-gradient(10deg, #fffa, #f3f3f3bb, #fff2),
+        var(--bbl-hand-bg);
+    filter: drop-shadow(black 0 0 0.02em) drop-shadow(#877810  var(--bbl-piece-shadow) var(--bbl-piece-shadow));
+    padding: 5px;
+    margin: 5px;
+}
+
+#bbl_zcard_selector > div:has(> div.bbl_selected) {
+    border-color: #44bb55;
+    border-style: ridge;
+}
+
+#bbl_zcard_selector > div {
+    border-width: 0.8vw;
+    border-style: solid;
+    border-color: #ffffff00;
+    margin: 0.2vw;
+}
+
+#bbl_zcard_selector > div > div {
+    width: calc(var(--bbl-board-width) / 8);
+    height: auto;
+    aspect-ratio: var(--bbl-zcard-aspect-ratio);
+}
+
 #bbl_main {
     display: flex;
     flex-direction: row;
@@ -253,7 +289,7 @@ body {
 }
 
 #bbl_board > div.bbl_played {
-    filter: saturate(130%) contrast(130%);
+    filter: saturate(115%) contrast(120%);
 }
 
 /* does this need the same ::after treatment as bbl_selected? */
