@@ -40,7 +40,7 @@ export class ZCardManager extends BaseComponent<ZType | undefined> {
             const zelem = Html.div({ attrs: this.attr(zcard.type, zcard.used), id: this.zcardId(zcard.type) /* , title: _(zcard.tooltip) */});
 
             const zscont = this.selectionEl.appendChild(Html.div({}));
-            const zselem = Html.div({ attrs: this.attr(zcard.type, zcard.used), id: this.zcardId(zcard.type) /* , title: _(zcard.tooltip) */});
+            const zselem = Html.div({ attrs: this.attr(zcard.type, zcard.used), id: this.zcardId(zcard.type) + "-x" /* , title: _(zcard.tooltip) */});
 
             if (zcard.owning_player_id != 0) {
                 this.playerPanelManager.addZCard(zcard.owning_player_id, zelem);

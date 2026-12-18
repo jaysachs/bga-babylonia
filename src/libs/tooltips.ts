@@ -14,6 +14,10 @@ export class TooltipManager {
     }
 
     public add(elem: HTMLElement, content: HTMLElement | (() => (HTMLElement))) {
+        if (! elem.id) {
+            console.error("Cannot add tooltip to element with no id", elem);
+            return;
+        }
         var tooltip: any;
         let id = elem.id;
         if (content instanceof HTMLElement) {
